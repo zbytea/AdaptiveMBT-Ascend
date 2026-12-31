@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adaptive-mbt-ascend"
+version = "0.1.0"
+description = "Opt-in P-PAS scheduling for vLLM and vLLM-Ascend 0.30.0"
+readme = "README.md"
+requires-python = ">=3.10"
+
+# The host environment supplies vLLM, torch, torch-npu and CANN.
+[project.entry-points."vllm.general_plugins"]
+adaptive_mbt = "adaptive_mbt.plugin:register"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 92
