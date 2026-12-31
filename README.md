@@ -4,7 +4,7 @@
 
 ## 安装
 
-在运行 `vllm` 的同一个 Python 环境中安装。仓库为私有，首次拉取需要 GitHub 读取权限。
+在运行 `vllm` 的同一个 Python 环境中安装。公开仓库可直接克隆，默认分支为 `ppas`。
 
 ```bash
 git clone -b ppas https://github.com/zbytea/AdaptiveMBT-Ascend.git
@@ -13,7 +13,13 @@ python -m pip install -e .
 vllm serve --help=all | grep -A 2 -- '--mbt-policy'
 ```
 
-安装只注册 Python 插件，沿用现有 vLLM、torch、torch-npu 和 CANN，无需修改上游源码或重新编译。构建隔离环境需要 setuptools。离线机器已装有合适的 setuptools 和 wheel 时可用 `python -m pip install -e . --no-build-isolation`。
+安装只注册 Python 插件，沿用现有 vLLM、torch、torch-npu 和 CANN，无需修改上游源码或重新编译。当前插件未声明运行时依赖，正常安装无需 `--no-deps`。pip 默认使用隔离环境安装构建依赖，`--no-deps` 也不会禁止这一步。
+
+离线服务器如果已有 `setuptools>=64` 和 `wheel`，可以直接使用本机构建工具并禁止访问包索引。
+
+```bash
+python -m pip install -e . --no-build-isolation --no-index
+```
 
 更新时执行 `git switch ppas && git pull --ff-only`，再重启服务。修改过入口点或打包配置后需重新安装。多机部署要让每个运行 vLLM 的节点都可导入本包。
 
